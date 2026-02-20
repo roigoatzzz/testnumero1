@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeEditor Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1><i class="fas fa-code"></i> CodeEditor Pro</h1>
+            </div>
+            <nav>
+                <button id="new-file-btn" class="btn"><i class="fas fa-file"></i> Nouveau</button>
+                <button id="save-btn" class="btn"><i class="fas fa-save"></i> Sauvegarder</button>
+                <button id="export-btn" class="btn"><i class="fas fa-download"></i> Exporter</button>
+                <button id="settings-btn" class="btn"><i class="fas fa-cog"></i> Paramètres</button>
+            </nav>
+        </header>
+
+        <div class="editor-container">
+            <div class="sidebar">
+                <div class="file-tree">
+                    <h3>Fichiers</h3>
+                    <ul id="file-list">
+                        <li class="file-item active" data-file="index.html">index.html</li>
+                        <li class="file-item" data-file="styles.css">styles.css</li>
+                        <li class="file-item" data-file="script.js">script.js</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="tab-bar">
+                    <div class="tab active" data-tab="index.html">index.html</div>
+                    <div class="tab" data-tab="styles.css">styles.css</div>
+                    <div class="tab" data-tab="script.js">script.js</div>
+                </div>
+
+                <div class="editor-area">
+                    <div class="editor" id="html-editor">
+                        <textarea id="html-code" placeholder="Écrivez votre HTML ici...">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Ma Page&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;Bienvenue dans votre éditeur de code !&lt;/p&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                    </div>
+
+                    <div class="editor hidden" id="css-editor">
+                        <textarea id="css-code" placeholder="Écrivez votre CSS ici...">body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    font-size: 18px;
+    color: #666;
+}</textarea>
+                    </div>
+
+                    <div class="editor hidden" id="js-editor">
+                        <textarea id="js-code" placeholder="Écrivez votre JavaScript ici...">console.log("Hello, world!");
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("La page est chargée !");
+    
+    // Exemple d'interaction
+    document.querySelector('h1').addEventListener('click', function() {
+        alert('Vous avez cliqué sur le titre !');
+    });
+});</textarea>
+                    </div>
+                </div>
+
+                <div class="preview-container">
+                    <div class="preview-header">
+                        <span>Prévisualisation</span>
+                        <button id="refresh-preview"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+                    <iframe id="preview-frame" srcdoc=""></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <h2>Paramètres <i class="fas fa-cog"></i></h2>
+            
+            <div class="setting-group">
+                <label for="theme-select">Thème:</label>
+                <select id="theme-select">
+                    <option value="dark">Sombre</option>
+                    <option value="light">Clair</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="font-select">Police:</label>
+                <select id="font-select">
+                    <option value="monospace">Monospace</option>
+                    <option value="Consolas">Consolas</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Fira Code">Fira Code</option>
+                    <option value="Source Code Pro">Source Code Pro</option>
+                    <option value="Arial">Arial</option>
+                    <option value="Helvetica">Helvetica</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="font-size">Taille de police:</label>
+                <input type="range" id="font-size" min="10" max="24" value="14">
+                <span id="font-size-value">14px</span>
+            </div>
+
+            <div class="setting-group">
+                <label for="zoom-level">Niveau de zoom:</label>
+                <input type="range" id="zoom-level" min="50" max="150" value="100">
+                <span id="zoom-value">100%</span>
+            </div>
+
+            <div class="setting-group">
+                <label for="language-select">Langage:</label>
+                <select id="language-select">
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="json">JSON</option>
+                    <option value="xml">XML</option>
+                    <option value="plain">Texte brut</option>
+                </select>
+            </div>
+
+            <button id="close-settings" class="btn">Appliquer</button>
+        </div>
+    </div>
+
+    <div class="modal" id="new-file-modal">
+        <div class="modal-content">
+            <h2>Nouveau Fichier <i class="fas fa-file"></i></h2>
+            <div class="setting-group">
+                <label for="new-file-name">Nom du fichier:</label>
+                <input type="text" id="new-file-name" placeholder="ex: nouveau.html">
+            </div>
+            <div class="setting-group">
+                <label for="new-file-type">Type de fichier:</label>
+                <select id="new-file-type">
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="js">JavaScript</option>
+                    <option value="txt">Texte</option>
+                </select>
+            </div>
+            <div class="modal-buttons">
+                <button id="cancel-new-file" class="btn btn-secondary">Annuler</button>
+                <button id="create-file" class="btn">Créer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
