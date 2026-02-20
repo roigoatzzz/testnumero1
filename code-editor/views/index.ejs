@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1><i class="fas fa-code"></i> CodeEditor Pro</h1>
+            </div>
+            <nav>
+                <button id="new-file-btn" class="btn"><i class="fas fa-file"></i> New</button>
+                <button id="save-btn" class="btn"><i class="fas fa-save"></i> Save</button>
+                <button id="settings-btn" class="btn"><i class="fas fa-cog"></i> Settings</button>
+            </nav>
+        </header>
+
+        <div class="editor-container">
+            <div class="sidebar">
+                <div class="file-tree">
+                    <h3>Files</h3>
+                    <ul id="file-list">
+                        <li class="file-item active">index.html</li>
+                        <li class="file-item">styles.css</li>
+                        <li class="file-item">script.js</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="tab-bar">
+                    <div class="tab active">index.html</div>
+                    <div class="tab">styles.css</div>
+                    <div class="tab">script.js</div>
+                </div>
+
+                <div class="editor-area">
+                    <div class="editor" id="html-editor">
+                        <textarea id="html-code" placeholder="Write your HTML here...">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                    </div>
+                    
+                    <div class="editor hidden" id="css-editor">
+                        <textarea id="css-code" placeholder="Write your CSS here...">body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+h1 {
+    color: #333;
+}</textarea>
+                    </div>
+                    
+                    <div class="editor hidden" id="js-editor">
+                        <textarea id="js-code" placeholder="Write your JavaScript here...">console.log("Hello, world!");</textarea>
+                    </div>
+                </div>
+
+                <div class="preview-container">
+                    <div class="preview-header">
+                        <span>Preview</span>
+                        <button id="refresh-preview"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+                    <iframe id="preview-frame" srcdoc=""></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <h2>Settings <i class="fas fa-cog"></i></h2>
+            <div class="setting-group">
+                <label for="font-select">Font:</label>
+                <select id="font-select">
+                    <option value="monospace">Monospace</option>
+                    <option value="Consolas">Consolas</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Fira Code">Fira Code</option>
+                    <option value="Source Code Pro">Source Code Pro</option>
+                </select>
+            </div>
+            
+            <div class="setting-group">
+                <label for="theme-select">Theme:</label>
+                <select id="theme-select">
+                    <option value="light">Light</option>
+                    <option value="dark" selected>Dark</option>
+                </select>
+            </div>
+            
+            <div class="setting-group">
+                <label for="font-size">Font Size:</label>
+                <input type="range" id="font-size" min="10" max="24" value="14">
+                <span id="font-size-value">14px</span>
+            </div>
+            
+            <div class="setting-group">
+                <label for="zoom-level">Zoom Level:</label>
+                <input type="range" id="zoom-level" min="50" max="150" value="100">
+                <span id="zoom-value">100%</span>
+            </div>
+            
+            <div class="setting-group">
+                <label for="language-select">Language:</label>
+                <select id="language-select">
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="json">JSON</option>
+                    <option value="xml">XML</option>
+                </select>
+            </div>
+            
+            <button id="close-settings" class="btn">Close</button>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
